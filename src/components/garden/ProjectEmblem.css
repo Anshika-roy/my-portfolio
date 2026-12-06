@@ -1,0 +1,107 @@
+.project-emblem {
+  display: block;
+  overflow: visible;
+  transition:
+    transform 420ms var(--ease-botanical),
+    filter 420ms var(--ease-botanical);
+}
+
+.project-emblem--active,
+.project-deck-card:hover .project-emblem,
+.project-flower-card:hover .project-emblem,
+.project-flower-card:focus-within .project-emblem {
+  transform: scale(1.06);
+  filter: drop-shadow(0 0 12px var(--emblem-glow, rgba(235, 207, 131, 0.45)));
+}
+
+.project-emblem__orbit {
+  transform-origin: 70px 33px;
+}
+
+.project-emblem--active .project-emblem__orbit,
+.project-deck-card:hover .project-emblem__orbit,
+.project-flower-card:hover .project-emblem__orbit {
+  animation: emblemOrbit 14s linear infinite;
+}
+
+.project-emblem__pulse-line {
+  stroke-dasharray: 120;
+  stroke-dashoffset: 0;
+}
+
+.project-emblem--active .project-emblem__pulse-line,
+.project-deck-card:hover .project-emblem__pulse-line,
+.project-flower-card:hover .project-emblem__pulse-line {
+  animation: emblemPulseTrace 2.6s ease-in-out infinite;
+}
+
+.project-emblem__bar {
+  transform-origin: center 33px;
+}
+
+.project-emblem--active .project-emblem__bar,
+.project-deck-card:hover .project-emblem__bar,
+.project-flower-card:hover .project-emblem__bar {
+  animation: emblemWaveBar 1.4s ease-in-out infinite;
+}
+
+.project-emblem--active .project-emblem__ripple--1,
+.project-deck-card:hover .project-emblem__ripple--1 {
+  animation: emblemSignalArc 2.4s ease-in-out infinite;
+}
+
+.project-emblem--active .project-emblem__ripple--2,
+.project-deck-card:hover .project-emblem__ripple--2 {
+  animation: emblemSignalArc 2.4s ease-in-out infinite 0.35s;
+}
+
+@keyframes emblemOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes emblemPulseTrace {
+  0%,
+  100% {
+    opacity: 0.78;
+    filter: brightness(1);
+  }
+  50% {
+    opacity: 1;
+    filter: brightness(1.3);
+  }
+}
+
+@keyframes emblemWaveBar {
+  0%,
+  100% {
+    transform: scaleY(0.84);
+  }
+  50% {
+    transform: scaleY(1.18);
+  }
+}
+
+@keyframes emblemSignalArc {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-emblem__orbit,
+  .project-emblem__pulse-line,
+  .project-emblem__bar,
+  .project-emblem__ripple--1,
+  .project-emblem__ripple--2 {
+    animation: none;
+  }
+}

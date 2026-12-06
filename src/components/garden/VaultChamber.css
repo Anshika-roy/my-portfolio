@@ -1,0 +1,286 @@
+.vault-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 640 / 440;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-botanical);
+  background: radial-gradient(
+    ellipse at 50% 24%,
+    rgba(53, 91, 69, 0.28) 0%,
+    rgba(20, 43, 37, 0.88) 54%,
+    rgba(12, 27, 23, 0.96) 100%
+  );
+  box-shadow:
+    inset 0 0 60px rgba(8, 20, 17, 0.72),
+    0 24px 55px rgba(4, 14, 11, 0.45);
+  overflow: hidden;
+  perspective: 1200px;
+}
+
+.vault-stage__depth-layer {
+  --vault-px: 0px;
+  --vault-py: 0px;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.vault-arch-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  transform: translate3d(calc(var(--vault-px) * -0.45), calc(var(--vault-py) * -0.45), 0);
+  transition: transform 0.2s ease-out;
+}
+
+.vault-spotlight,
+.vault-spotlight-pool {
+  transition:
+    opacity var(--transition-soft),
+    d 0.35s ease;
+}
+
+.vault-dust {
+  animation: vaultDustDrift 5.4s ease-in-out infinite;
+}
+
+@keyframes vaultDustDrift {
+  0%,
+  100% {
+    opacity: 0.22;
+    transform: translateY(0px);
+  }
+  50% {
+    opacity: 0.78;
+    transform: translateY(-6px);
+  }
+}
+
+.vault-pedestals {
+  position: absolute;
+  inset: 0;
+  transform: translate3d(var(--vault-px), var(--vault-py), 0);
+  transition: transform 0.2s ease-out;
+}
+
+.vault-pedestal {
+  --relic-accent: #ebcf83;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.48rem;
+  background: none;
+  border: none;
+  padding: 0.25rem;
+  cursor: pointer;
+  z-index: 2;
+  transition:
+    opacity var(--transition-soft),
+    transform var(--transition-soft);
+}
+
+.vault-pedestal:hover,
+.vault-pedestal.is-active {
+  z-index: 4;
+}
+
+.vault-pedestal.is-receded {
+  opacity: 0.32;
+}
+
+/* Glass Cloche & Stone Plinth */
+.vault-cloche {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.vault-cloche__dome {
+  position: relative;
+  width: 68px;
+  height: 78px;
+  border-radius: 36px 36px 8px 8px;
+  border: 1px solid rgba(234, 229, 216, 0.24);
+  background: linear-gradient(
+    180deg,
+    rgba(234, 229, 216, 0.1) 0%,
+    rgba(20, 43, 37, 0.56) 65%,
+    rgba(12, 27, 23, 0.78) 100%
+  );
+  box-shadow:
+    inset 0 8px 18px rgba(234, 229, 216, 0.08),
+    0 6px 18px rgba(4, 12, 10, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition:
+    border-color var(--transition-soft),
+    box-shadow var(--transition-soft),
+    transform var(--transition-soft);
+}
+
+.vault-cloche__sheen {
+  position: absolute;
+  top: 8px;
+  left: 9px;
+  width: 11px;
+  height: 46px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), transparent);
+  pointer-events: none;
+}
+
+.vault-cloche__relic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  animation: vaultRelicFloat 4.2s ease-in-out infinite;
+  transition: transform var(--transition-soft), filter var(--transition-soft);
+}
+
+@keyframes vaultRelicFloat {
+  0%,
+  100% {
+    transform: translateY(1px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.vault-cloche__plinth {
+  width: 80px;
+  height: 11px;
+  border-radius: 4px 4px 10px 10px;
+  border: 1px solid rgba(234, 229, 216, 0.2);
+  background: linear-gradient(180deg, rgba(53, 91, 69, 0.62), rgba(20, 43, 37, 0.94));
+  box-shadow: 0 5px 12px rgba(4, 12, 10, 0.55);
+  transition: border-color var(--transition-soft);
+}
+
+/* Hover / Selected Illumination */
+.vault-pedestal.is-illuminated .vault-cloche__dome {
+  border-color: var(--relic-accent);
+  box-shadow:
+    0 0 24px rgba(235, 207, 131, 0.26),
+    inset 0 0 18px rgba(235, 207, 131, 0.14);
+  transform: translateY(-3px);
+}
+
+.vault-pedestal.is-illuminated .vault-cloche__plinth {
+  border-color: rgba(235, 207, 131, 0.58);
+}
+
+.vault-pedestal.is-illuminated .vault-cloche__relic {
+  filter: drop-shadow(0 0 10px rgba(235, 207, 131, 0.52));
+}
+
+/* Chamber Plaque Label */
+.vault-plate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.16rem;
+  min-width: 118px;
+  max-width: 146px;
+  padding: 0.34rem 0.56rem;
+  border-radius: 10px;
+  border: 1px solid rgba(234, 229, 216, 0.14);
+  background: rgba(12, 27, 23, 0.88);
+  backdrop-filter: blur(8px);
+  text-align: center;
+  transition:
+    border-color var(--transition-soft),
+    background-color var(--transition-soft);
+}
+
+.vault-pedestal.is-illuminated .vault-plate {
+  border-color: rgba(235, 207, 131, 0.62);
+  background: rgba(20, 43, 37, 0.95);
+}
+
+.vault-plate__tag {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-dream-lavender);
+}
+
+.vault-plate__title {
+  font-size: 0.74rem;
+  line-height: 1.24;
+  color: var(--color-moonlight);
+}
+
+.vault-stage__caption {
+  position: absolute;
+  left: 50%;
+  bottom: 0.72rem;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: 0.61rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: rgba(234, 229, 216, 0.45);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.vault-pedestal:focus-visible {
+  outline: none;
+}
+
+.vault-pedestal:focus-visible .vault-cloche__dome {
+  outline: 2px solid var(--color-fairy-gold);
+  outline-offset: 4px;
+}
+
+.vault-stage.is-reduced-motion .vault-dust,
+.vault-stage.is-reduced-motion .vault-cloche__relic {
+  animation: none;
+}
+
+@media (max-width: 639px) {
+  .vault-stage {
+    aspect-ratio: 400 / 500;
+  }
+
+  .vault-cloche__dome {
+    width: 54px;
+    height: 62px;
+  }
+
+  .vault-cloche__plinth {
+    width: 64px;
+    height: 9px;
+  }
+
+  .vault-plate {
+    min-width: 116px;
+    max-width: 146px;
+    padding: 0.28rem 0.46rem;
+  }
+
+  .vault-plate__tag {
+    font-size: 0.52rem;
+  }
+
+  .vault-plate__title {
+    font-size: 0.7rem;
+  }
+
+  .vault-stage__caption {
+    font-size: 0.54rem;
+    letter-spacing: 0.09em;
+    bottom: 0.55rem;
+  }
+}

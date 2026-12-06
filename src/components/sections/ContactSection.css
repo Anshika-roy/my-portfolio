@@ -1,0 +1,224 @@
+.contact-sanctuary {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-portal-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: clamp(1.25rem, 3vw, 2rem);
+}
+
+.contact-portal-col {
+  display: flex;
+  align-items: center;
+}
+
+.contact-post-desk {
+  padding: clamp(1.4rem, 3vw, 1.95rem);
+  border-color: var(--border-glow);
+  background: linear-gradient(
+    155deg,
+    rgba(20, 43, 37, 0.9) 0%,
+    rgba(12, 27, 23, 0.84) 100%
+  );
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.15rem;
+}
+
+.contact-post-desk__header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.contact-status-badge {
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.28rem 0.72rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(235, 207, 131, 0.36);
+  background: rgba(235, 207, 131, 0.1);
+  color: var(--color-fairy-gold);
+}
+
+.contact-post-desk__heading {
+  font-size: clamp(1.45rem, 2.5vw, 1.85rem);
+  line-height: 1.16;
+}
+
+.contact-post-desk__email-row {
+  font-size: 0.94rem;
+}
+
+.contact-primary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.62rem;
+}
+
+.contact-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.62rem 1.15rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-botanical);
+  background: rgba(53, 91, 69, 0.3);
+  color: var(--color-moonlight);
+  font-size: 0.86rem;
+  transition:
+    transform var(--transition-soft),
+    border-color var(--transition-soft),
+    box-shadow var(--transition-soft);
+}
+
+.contact-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-glow);
+}
+
+.contact-btn--primary {
+  border-color: var(--border-glow);
+  background: linear-gradient(
+    135deg,
+    rgba(235, 207, 131, 0.22),
+    rgba(185, 163, 209, 0.2)
+  );
+  color: var(--color-fairy-gold);
+  box-shadow: var(--glow-gold);
+}
+
+/* Honest Mailto Topic Draft Tray */
+.contact-draft-box {
+  padding: 0.95rem 1.05rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-botanical);
+  background: rgba(12, 27, 23, 0.66);
+  display: flex;
+  flex-direction: column;
+  gap: 0.68rem;
+}
+
+.contact-draft-box__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.contact-draft-box__label {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-fairy-gold);
+}
+
+.contact-draft-box__note {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--color-moonlight-soft);
+}
+
+.contact-topic-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+}
+
+.contact-topic-pill {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  padding: 0.32rem 0.68rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-botanical);
+  background: rgba(16, 36, 31, 0.68);
+  color: var(--color-moonlight-muted);
+  transition:
+    border-color var(--transition-soft),
+    color var(--transition-soft),
+    background-color var(--transition-soft);
+}
+
+.contact-topic-pill:hover,
+.contact-topic-pill.is-active {
+  border-color: var(--color-dream-lavender);
+  color: var(--color-moonlight);
+  background: rgba(185, 163, 209, 0.16);
+}
+
+.contact-draft-input {
+  width: 100%;
+  resize: vertical;
+  min-height: 54px;
+  padding: 0.55rem 0.72rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-botanical);
+  background: rgba(10, 22, 18, 0.8);
+  color: var(--color-moonlight);
+  font: inherit;
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+.contact-draft-input::placeholder {
+  color: var(--color-moonlight-soft);
+}
+
+.contact-draft-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.contact-draft-launch {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--color-fairy-gold);
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+.contact-draft-launch:hover {
+  color: var(--color-petal-pink);
+}
+
+.contact-return-top {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--color-moonlight-soft);
+  transition: color var(--transition-soft);
+}
+
+.contact-return-top:hover {
+  color: var(--color-moonlight);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 1023px) {
+  .contact-portal-grid {
+    grid-template-columns: 1fr;
+  }
+}

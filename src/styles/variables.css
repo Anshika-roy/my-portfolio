@@ -1,0 +1,66 @@
+:root {
+  /* Midnight Botanical Garden Palette */
+  --color-midnight-forest: #142b25;
+  --color-deep-canopy: #0c1b17;
+  --color-moss-green: #355b45;
+  --color-sage: #879f8c;
+  --color-misty-teal: #657e83;
+  --color-sage-mist: rgba(53, 91, 69, 0.38);
+
+  /* Botanical Accents & Nocturnal Lighting */
+  --color-dream-lavender: #b9a3d1;
+  --color-petal-pink: #e6a0b3;
+  --color-fairy-gold: #ebcf83;
+  --color-moonlight: #eae5d8;
+  --color-moonlight-muted: rgba(234, 229, 216, 0.78);
+  --color-moonlight-soft: rgba(234, 229, 216, 0.54);
+
+  /* Glassmorphism & Borders */
+  --surface-glass: rgba(16, 36, 31, 0.72);
+  --surface-glass-strong: rgba(12, 27, 23, 0.84);
+  --border-botanical: rgba(135, 159, 140, 0.2);
+  --border-glow: rgba(235, 207, 131, 0.4);
+
+  /* Typography */
+  --font-heading: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Space Mono', monospace;
+
+  /* Spacing & Layout */
+  --container-max: 1120px;
+  --section-padding-y: clamp(4.5rem, 9vw, 7.5rem);
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+
+  /* Radii & Shadows */
+  --radius-sm: 0.75rem;
+  --radius-md: 1.25rem;
+  --radius-lg: 2rem;
+  --radius-pill: 9999px;
+  --shadow-ambient: 0 20px 50px rgba(6, 15, 12, 0.5);
+  --glow-gold: 0 0 28px rgba(235, 207, 131, 0.28);
+
+  /* Z-index Stacking Layers */
+  --z-backdrop: 0;
+  --z-foliage: 1;
+  --z-particles: 2;
+  --z-content: 3;
+  --z-nav: 20;
+  --z-modal: 40;
+  --z-cursor: 50;
+
+  /* Transitions */
+  --ease-botanical: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-soft: 280ms var(--ease-botanical);
+}
+
+:root[data-forest-mood='aurora'] {
+  --color-fairy-gold: #c9b6e4;
+  --border-glow: rgba(185, 163, 209, 0.48);
+  --glow-gold: 0 0 28px rgba(185, 163, 209, 0.3);
+}
+
+:root[data-forest-mood='rose'] {
+  --color-fairy-gold: #efb0c2;
+  --border-glow: rgba(230, 160, 179, 0.48);
+  --glow-gold: 0 0 28px rgba(230, 160, 179, 0.3);
+}

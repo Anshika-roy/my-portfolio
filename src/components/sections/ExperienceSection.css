@@ -1,0 +1,250 @@
+.experience-woodland {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.experience-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.experience-filter-chip {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  padding: 0.42rem 0.9rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-botanical);
+  background: rgba(16, 36, 31, 0.65);
+  color: var(--color-moonlight-muted);
+  transition:
+    border-color var(--transition-soft),
+    color var(--transition-soft),
+    background-color var(--transition-soft);
+}
+
+.experience-filter-chip.is-active,
+.experience-filter-chip:hover {
+  border-color: var(--color-fairy-gold);
+  color: var(--color-fairy-gold);
+  background: rgba(235, 207, 131, 0.14);
+}
+
+/* Asymmetric Desktop Split: Living Woodland Tree (Left) + Chronicle Panel (Right) */
+.experience-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: clamp(1.75rem, 4vw, 3.25rem);
+}
+
+.experience-tree-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.woodland-chronicle {
+  padding: clamp(1.6rem, 3.4vw, 2.35rem);
+  border-color: var(--border-glow);
+  background: linear-gradient(
+    155deg,
+    rgba(16, 36, 31, 0.82) 0%,
+    rgba(12, 27, 23, 0.74) 100%
+  );
+}
+
+.woodland-chronicle__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+}
+
+.woodland-chronicle__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.woodland-seed-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(235, 207, 131, 0.38);
+  background: rgba(235, 207, 131, 0.1);
+  color: var(--color-fairy-gold);
+}
+
+.woodland-chronicle__headline {
+  font-size: clamp(1.65rem, 3.1vw, 2.2rem);
+  line-height: 1.18;
+  color: var(--color-moonlight);
+}
+
+.woodland-chronicle__org {
+  font-size: 0.95rem;
+  color: var(--color-dream-lavender);
+  margin-top: 0.2rem;
+}
+
+.woodland-chronicle__intro {
+  font-size: 0.96rem;
+  line-height: 1.65;
+}
+
+/* Interactive Dormant Branch Tabs */
+.woodland-branch-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.woodland-branch-tab {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 0.34rem 0.78rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-botanical);
+  background: rgba(53, 91, 69, 0.24);
+  color: var(--color-moonlight-muted);
+  transition:
+    border-color var(--transition-soft),
+    color var(--transition-soft),
+    background-color var(--transition-soft);
+}
+
+.woodland-branch-tab:hover,
+.woodland-branch-tab.is-active {
+  border-color: var(--color-fairy-gold);
+  color: var(--color-fairy-gold);
+  background: rgba(235, 207, 131, 0.14);
+}
+
+/* Active Dormant Seed Detail Box */
+.woodland-seed-card {
+  padding: 1.1rem 1.25rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-botanical);
+  background: rgba(12, 27, 23, 0.62);
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+.woodland-seed-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.woodland-seed-card__status {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--color-sage);
+}
+
+.woodland-seed-card__title {
+  font-size: 1.28rem;
+  color: var(--color-moonlight);
+}
+
+.woodland-seed-card__summary {
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.woodland-chronicle__highlights {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.woodland-chronicle__highlights li {
+  position: relative;
+  padding-left: 1.2rem;
+  font-size: 0.92rem;
+  color: var(--color-moonlight-muted);
+}
+
+.woodland-chronicle__highlights li::before {
+  content: '✦';
+  position: absolute;
+  left: 0;
+  top: 0.18rem;
+  font-size: 0.68rem;
+  color: var(--color-fairy-gold);
+}
+
+.woodland-chronicle__footer {
+  padding-top: 0.35rem;
+}
+
+.woodland-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.65rem 1.35rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-glow);
+  background: linear-gradient(
+    135deg,
+    rgba(235, 207, 131, 0.2),
+    rgba(185, 163, 209, 0.18)
+  );
+  color: var(--color-moonlight);
+  font-size: 0.88rem;
+  transition:
+    transform var(--transition-soft),
+    box-shadow var(--transition-soft);
+}
+
+.woodland-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--glow-gold);
+}
+
+.woodland-chronicle__nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border-botanical);
+}
+
+.woodland-nav-btn {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--color-moonlight-muted);
+  transition: color var(--transition-soft);
+}
+
+.woodland-nav-btn:hover {
+  color: var(--color-fairy-gold);
+}
+
+@media (max-width: 960px) {
+  .experience-split {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .experience-tree-col {
+    max-width: 360px;
+    width: 100%;
+    margin-inline: auto;
+  }
+}

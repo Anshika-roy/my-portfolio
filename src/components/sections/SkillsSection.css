@@ -1,0 +1,280 @@
+.skills-greenhouse {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.skills-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -0.75rem;
+}
+
+.skills-view-toggle {
+  display: inline-flex;
+  padding: 0.3rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-botanical);
+  background: rgba(12, 27, 23, 0.72);
+  gap: 0.25rem;
+}
+
+.skills-view-toggle__btn {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.05em;
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--radius-pill);
+  color: var(--color-moonlight-muted);
+  transition:
+    color var(--transition-soft),
+    background-color var(--transition-soft),
+    box-shadow var(--transition-soft);
+}
+
+.skills-view-toggle__btn:hover {
+  color: var(--color-moonlight);
+}
+
+.skills-view-toggle__btn.is-active {
+  background: linear-gradient(
+    135deg,
+    rgba(235, 207, 131, 0.22),
+    rgba(185, 163, 209, 0.2)
+  );
+  color: var(--color-fairy-gold);
+  box-shadow: 0 0 18px rgba(235, 207, 131, 0.18);
+}
+
+/* Desktop Orrery + Bottom Specimen Inspector */
+.skills-orrery-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.orrery-inspector {
+  width: min(100%, 48rem);
+  padding: 1.35rem 1.6rem;
+  border-color: var(--border-glow);
+}
+
+.orrery-inspector__active {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.orrery-inspector__flower {
+  flex-shrink: 0;
+  width: 58px;
+  height: 70px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(235, 207, 131, 0.12) 0%,
+    rgba(53, 91, 69, 0.18) 72%,
+    transparent 100%
+  );
+}
+
+.orrery-inspector__copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.orrery-inspector__meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.orrery-inspector__clear {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--color-moonlight-soft);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  transition: color var(--transition-soft);
+}
+
+.orrery-inspector__clear:hover {
+  color: var(--color-fairy-gold);
+}
+
+.orrery-inspector__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: clamp(1.35rem, 2.4vw, 1.65rem);
+}
+
+.orrery-inspector__category {
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 400;
+  color: var(--color-sage);
+}
+
+.orrery-inspector__summary {
+  font-size: 0.96rem;
+  line-height: 1.6;
+}
+
+.orrery-inspector__prompt {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  text-align: center;
+}
+
+.orrery-inspector__pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.greenhouse-pill {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  padding: 0.32rem 0.78rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-botanical);
+  background: rgba(53, 91, 69, 0.26);
+  color: var(--color-moonlight-muted);
+  transition:
+    border-color var(--transition-soft),
+    color var(--transition-soft),
+    background-color var(--transition-soft);
+}
+
+.greenhouse-pill:hover {
+  border-color: var(--color-fairy-gold);
+  color: var(--color-fairy-gold);
+  background: rgba(235, 207, 131, 0.14);
+}
+
+/* Botanical Archive (Desktop Toggle + Mobile Default) */
+.skills-archive {
+  display: none;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.skills-archive.is-desktop-visible {
+  display: flex;
+}
+
+.skills-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.skills-filter-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-botanical);
+  background: rgba(16, 36, 31, 0.65);
+  color: var(--color-moonlight-muted);
+  transition:
+    border-color var(--transition-soft),
+    color var(--transition-soft),
+    background-color var(--transition-soft);
+}
+
+.skills-filter-tab:hover {
+  color: var(--color-moonlight);
+  border-color: rgba(235, 207, 131, 0.38);
+}
+
+.skills-filter-tab.is-active {
+  border-color: var(--color-fairy-gold);
+  background: rgba(235, 207, 131, 0.16);
+  color: var(--color-fairy-gold);
+}
+
+.skills-filter-tab__count {
+  font-size: 0.68rem;
+  opacity: 0.8;
+}
+
+.skills-archive-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+  align-items: start;
+  gap: 1.15rem;
+}
+
+/* Complete 6-Category Stack Index */
+.skills-catalog {
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  border-color: var(--border-botanical);
+}
+
+.skills-catalog__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.skills-catalog__count {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--color-fairy-gold);
+}
+
+.skills-catalog__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.1rem 1.35rem;
+}
+
+.skills-catalog__group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.skills-catalog__label {
+  font-size: 1.05rem;
+  color: var(--color-moonlight);
+}
+
+.skills-catalog__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+}
+
+/* Mobile & Tablet: Switch cleanly to Botanical Archive */
+@media (max-width: 820px) {
+  .skills-toolbar,
+  .skills-orrery-layout {
+    display: none;
+  }
+
+  .skills-archive {
+    display: flex;
+  }
+}

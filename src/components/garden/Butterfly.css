@@ -1,0 +1,20 @@
+.butterfly {
+  display: inline-block;
+  pointer-events: none;
+  animation: butterflyHover 9s ease-in-out infinite;
+}
+
+.butterfly--slow {
+  animation-duration: 12s;
+  animation-delay: -3s;
+}
+
+.butterfly__wing-left {
+  transform-origin: 50px 50px;
+  animation: wingFlapLeft 0.85s ease-in-out infinite;
+}
+
+.butterfly__wing-right {
+  transform-origin: 50px 50px;
+  animation: wingFlapRight 0.85s ease-in-out infinite;
+}

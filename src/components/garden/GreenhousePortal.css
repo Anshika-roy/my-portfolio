@@ -1,0 +1,188 @@
+.portal-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 560 / 400;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-botanical);
+  background: radial-gradient(
+    ellipse at 50% 35%,
+    rgba(53, 91, 69, 0.28) 0%,
+    rgba(16, 36, 31, 0.88) 58%,
+    rgba(12, 27, 23, 0.96) 100%
+  );
+  box-shadow:
+    inset 0 0 54px rgba(8, 20, 17, 0.72),
+    0 24px 55px rgba(4, 14, 11, 0.45);
+  overflow: hidden;
+}
+
+.portal-depth-layer {
+  --portal-px: 0px;
+  --portal-py: 0px;
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.portal-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transform: translate3d(calc(var(--portal-px) * -0.4), calc(var(--portal-py) * -0.4), 0);
+  transition: transform 0.2s ease-out;
+}
+
+.portal-firefly {
+  animation: portalFireflyDrift 5s ease-in-out infinite;
+}
+
+@keyframes portalFireflyDrift {
+  0%,
+  100% {
+    opacity: 0.28;
+    transform: translateY(0px);
+  }
+  50% {
+    opacity: 0.88;
+    transform: translateY(-6px);
+  }
+}
+
+.portal-letter-trigger {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  transform: translate(calc(-50% + var(--portal-px)), calc(-50% + var(--portal-py)));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: var(--radius-md);
+  transition: transform var(--transition-soft);
+}
+
+.portal-letter-envelope {
+  display: inline-flex;
+  animation: portalLetterFloat 4.4s ease-in-out infinite;
+  filter: drop-shadow(0 8px 22px rgba(4, 12, 9, 0.65));
+  transition: filter var(--transition-soft), transform var(--transition-soft);
+}
+
+@keyframes portalLetterFloat {
+  0%,
+  100% {
+    transform: translateY(2px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.portal-letter-trigger:hover .portal-letter-envelope,
+.portal-stage.is-dispatched .portal-letter-envelope {
+  filter: drop-shadow(0 0 24px rgba(235, 207, 131, 0.52));
+  transform: scale(1.05);
+}
+
+.portal-letter-tag {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.26rem 0.72rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(235, 207, 131, 0.42);
+  background: rgba(12, 27, 23, 0.9);
+  color: var(--color-fairy-gold);
+  white-space: nowrap;
+}
+
+.portal-stage.is-dispatched .portal-letter-tag {
+  border-color: var(--color-petal-pink);
+  color: var(--color-moonlight);
+}
+
+.portal-stage__caption {
+  position: absolute;
+  left: 50%;
+  bottom: 0.65rem;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: rgba(234, 229, 216, 0.46);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.portal-stage.is-reduced .portal-firefly,
+.portal-stage.is-reduced .portal-letter-envelope {
+  animation: none;
+}
+
+.portal-released-firefly {
+  position: absolute;
+  bottom: 14%;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--color-fairy-gold);
+  box-shadow: 0 0 18px rgba(235, 207, 131, 0.92);
+  pointer-events: none;
+  animation: portalReleaseArc 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes portalReleaseArc {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.6);
+  }
+  20% {
+    opacity: 1;
+    transform: translate3d(12px, -36px, 0) scale(1.1);
+  }
+  70% {
+    opacity: 0.9;
+    transform: translate3d(-16px, -135px, 0) scale(0.9);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(8px, -210px, 0) scale(0.35);
+  }
+}
+
+.portal-lake-trigger {
+  position: absolute;
+  right: 1rem;
+  bottom: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.66rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(185, 163, 209, 0.38);
+  background: rgba(12, 27, 23, 0.85);
+  color: var(--color-dream-lavender);
+  transition:
+    border-color var(--transition-soft),
+    color var(--transition-soft);
+}
+
+.portal-lake-trigger:hover {
+  border-color: var(--color-fairy-gold);
+  color: var(--color-fairy-gold);
+}
+
+@media (max-width: 639px) {
+  .portal-letter-tag {
+    font-size: 0.58rem;
+    padding: 0.22rem 0.6rem;
+  }
+
+  .portal-stage__caption {
+    display: none;
+  }
+}

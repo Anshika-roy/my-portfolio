@@ -1,0 +1,286 @@
+@keyframes sporeFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.32;
+  }
+  50% {
+    transform: translate3d(3px, -7px, 0);
+    opacity: 0.85;
+  }
+}
+
+.mycelium-stage {
+  --myc-px: 0px;
+  --myc-py: 0px;
+  position: relative;
+  width: 100%;
+  padding: 0.5rem;
+  overflow: hidden;
+  border-color: var(--border-botanical);
+  background: linear-gradient(
+    170deg,
+    rgba(12, 27, 23, 0.92) 0%,
+    rgba(16, 36, 31, 0.86) 55%,
+    rgba(10, 22, 18, 0.94) 100%
+  );
+}
+
+.mycelium-cavern-glow {
+  position: absolute;
+  inset: 14% 18%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(235, 207, 131, 0.12) 0%,
+    rgba(185, 163, 209, 0.08) 42%,
+    transparent 74%
+  );
+  filter: blur(26px);
+  pointer-events: none;
+}
+
+.mycelium-canvas-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 640 / 420;
+}
+
+.mycelium-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.mycelium-bg-roots {
+  transform: translate3d(
+    calc(var(--myc-px) * -0.55),
+    calc(var(--myc-py) * -0.55),
+    0
+  );
+  transition: transform 200ms ease-out;
+}
+
+.mycelium-fg-roots {
+  transform: translate3d(var(--myc-px), var(--myc-py), 0);
+  transition: transform 200ms ease-out;
+}
+
+.mycelium-stage.is-reduced .mycelium-bg-roots,
+.mycelium-stage.is-reduced .mycelium-fg-roots {
+  transform: none;
+}
+
+.mycelium-root {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  opacity: 0.52;
+  transition:
+    opacity var(--transition-soft),
+    stroke var(--transition-soft),
+    stroke-width var(--transition-soft);
+}
+
+.mycelium-root.is-lit {
+  opacity: 0.96;
+}
+
+.mycelium-root.is-sibling {
+  opacity: 0.78;
+}
+
+.mycelium-hypha {
+  opacity: 0.38;
+  transition:
+    opacity var(--transition-soft),
+    stroke var(--transition-soft);
+}
+
+.mycelium-hypha.is-related {
+  opacity: 0.85;
+}
+
+.mycelium-bridge-path {
+  opacity: 0.6;
+  transition: opacity var(--transition-soft);
+}
+
+.mycelium-spore {
+  animation: sporeFloat 5.5s ease-in-out infinite;
+}
+
+.mycelium-stage.is-reduced .mycelium-spore {
+  animation: none;
+  opacity: 0.55;
+}
+
+.mycelium-core-label {
+  position: absolute;
+  left: 50%;
+  top: 63.5%;
+  transform: translate(-50%, 0);
+  pointer-events: none;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-fairy-gold);
+  opacity: 0.82;
+  white-space: nowrap;
+}
+
+/* Organic Repository / Focus Nodes */
+.mycelium-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.34rem;
+  z-index: 2;
+  transition:
+    transform 280ms var(--ease-botanical),
+    opacity 280ms var(--ease-botanical);
+}
+
+.mycelium-node.is-receded {
+  opacity: 0.68;
+}
+
+.mycelium-node.is-filtered-out {
+  opacity: 0.25;
+}
+
+.mycelium-node.is-active,
+.mycelium-node.is-hovered,
+.mycelium-node.is-related {
+  opacity: 1;
+}
+
+.mycelium-node.is-active {
+  transform: translate(-50%, -50%) scale(1.08);
+  z-index: 4;
+}
+
+.mycelium-node:hover {
+  transform: translate(-50%, -50%) scale(1.1);
+  z-index: 5;
+}
+
+.mycelium-node__cap {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mycelium-node__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(135, 159, 140, 0.44);
+  background: radial-gradient(
+    circle,
+    rgba(235, 207, 131, 0.16) 0%,
+    rgba(14, 32, 27, 0.92) 72%
+  );
+  transition:
+    border-color var(--transition-soft),
+    box-shadow var(--transition-soft),
+    transform var(--transition-soft);
+}
+
+.mycelium-node__spore {
+  position: relative;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--color-fairy-gold);
+  box-shadow: 0 0 12px rgba(235, 207, 131, 0.65);
+}
+
+.mycelium-node--blush .mycelium-node__spore {
+  background: var(--color-petal-pink);
+  box-shadow: 0 0 12px rgba(230, 160, 179, 0.65);
+}
+
+.mycelium-node--lavender .mycelium-node__spore {
+  background: var(--color-dream-lavender);
+  box-shadow: 0 0 12px rgba(185, 163, 209, 0.65);
+}
+
+.mycelium-node--moonlight .mycelium-node__spore {
+  background: var(--color-moonlight);
+  box-shadow: 0 0 12px rgba(234, 229, 216, 0.65);
+}
+
+.mycelium-node.is-active .mycelium-node__ring,
+.mycelium-node:hover .mycelium-node__ring,
+.mycelium-node:focus-visible .mycelium-node__ring {
+  border-color: var(--color-fairy-gold);
+  box-shadow: 0 0 24px rgba(235, 207, 131, 0.45);
+  transform: scale(1.12);
+}
+
+.mycelium-node__text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0.25rem 0.55rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(135, 159, 140, 0.24);
+  background: rgba(12, 27, 23, 0.9);
+  max-width: 150px;
+  transition:
+    border-color var(--transition-soft),
+    background-color var(--transition-soft);
+}
+
+.mycelium-node.is-active .mycelium-node__text,
+.mycelium-node:hover .mycelium-node__text {
+  border-color: rgba(235, 207, 131, 0.55);
+  background: rgba(18, 40, 34, 0.96);
+}
+
+.mycelium-node__tag {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-fairy-gold);
+}
+
+.mycelium-node__name {
+  font-size: 0.76rem;
+  line-height: 1.2;
+  color: var(--color-moonlight);
+}
+
+@media (max-width: 640px) {
+  .mycelium-node__cap {
+    width: 34px;
+    height: 34px;
+  }
+
+  .mycelium-node__text {
+    padding: 0.16rem 0.38rem;
+    max-width: 102px;
+  }
+
+  .mycelium-node__tag {
+    display: none;
+  }
+
+  .mycelium-node__name {
+    font-size: 0.62rem;
+  }
+
+  .mycelium-core-label {
+    font-size: 0.5rem;
+    top: 64.5%;
+  }
+}

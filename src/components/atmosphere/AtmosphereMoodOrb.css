@@ -1,0 +1,68 @@
+.atmosphere-dock {
+  position: fixed;
+  right: clamp(0.85rem, 2.5vw, 1.5rem);
+  bottom: clamp(0.85rem, 2.5vw, 1.35rem);
+  z-index: 15;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.mood-orb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  min-height: 44px;
+  padding: 0.48rem 0.86rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-botanical);
+  background: rgba(12, 27, 23, 0.84);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 10px 28px rgba(4, 12, 9, 0.45);
+  color: var(--color-moonlight-muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition:
+    border-color var(--transition-soft),
+    color var(--transition-soft),
+    transform var(--transition-soft);
+}
+
+.mood-orb-pill:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-glow);
+  color: var(--color-moonlight);
+}
+
+.mood-orb-pill__gem {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ebcf83;
+  box-shadow: 0 0 10px rgba(235, 207, 131, 0.72);
+  transition: background-color var(--transition-soft), box-shadow var(--transition-soft);
+}
+
+.mood-orb-pill--aurora .mood-orb-pill__gem {
+  background: #b9a3d1;
+  box-shadow: 0 0 10px rgba(185, 163, 209, 0.78);
+}
+
+.mood-orb-pill--rose .mood-orb-pill__gem {
+  background: #e6a0b3;
+  box-shadow: 0 0 10px rgba(230, 160, 179, 0.78);
+}
+
+@media (max-width: 639px) {
+  .atmosphere-dock {
+    gap: 0.4rem;
+  }
+
+  .mood-orb-pill {
+    padding: 0.44rem 0.7rem;
+    font-size: 0.62rem;
+  }
+}

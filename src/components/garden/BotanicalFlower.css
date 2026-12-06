@@ -1,0 +1,44 @@
+.botanical-flower {
+  display: inline-block;
+  transform-origin: bottom center;
+}
+
+.botanical-flower--interactive {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.botanical-flower__head {
+  transform-origin: 0 0;
+  transition:
+    transform 420ms var(--ease-botanical),
+    filter 420ms var(--ease-botanical);
+}
+
+.botanical-flower--interactive:hover .botanical-flower__head,
+.botanical-flower--interactive:focus-visible .botanical-flower__head,
+.botanical-flower--bloomed .botanical-flower__head {
+  transform: scale(1.13) rotate(-4deg);
+  filter: drop-shadow(0 0 12px var(--border-glow)) brightness(1.22);
+}
+
+.botanical-flower__inner-petals {
+  transform-origin: 0 0;
+  transition: transform 460ms var(--ease-botanical);
+}
+
+.botanical-flower--interactive:hover .botanical-flower__inner-petals,
+.botanical-flower--interactive:focus-visible .botanical-flower__inner-petals,
+.botanical-flower--bloomed .botanical-flower__inner-petals {
+  transform: scale(1.16) rotate(12deg);
+}
+
+.botanical-flower__bells {
+  transform-origin: 48px 30px;
+  transition: transform 420ms var(--ease-botanical);
+}
+
+.botanical-flower--interactive:hover .botanical-flower__bells,
+.botanical-flower--bloomed .botanical-flower__bells {
+  transform: rotate(-6deg) scale(1.08);
+}

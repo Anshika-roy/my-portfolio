@@ -1,0 +1,88 @@
+.skill-bloom {
+  padding: 1.15rem 1.3rem;
+  transition:
+    transform var(--transition-soft),
+    border-color var(--transition-soft),
+    box-shadow var(--transition-soft);
+}
+
+.skill-bloom:hover,
+.skill-bloom.is-selected {
+  transform: translateY(-3px);
+  border-color: var(--border-glow);
+  box-shadow: 0 18px 40px rgba(6, 15, 12, 0.52), 0 0 22px rgba(235, 207, 131, 0.14);
+}
+
+.skill-bloom__trigger {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.skill-bloom__header {
+  display: flex;
+  align-items: center;
+  gap: 1.05rem;
+  min-height: 68px;
+}
+
+.skill-bloom__flower {
+  flex-shrink: 0;
+  width: 54px;
+  height: 64px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(234, 229, 216, 0.08) 0%,
+    rgba(53, 91, 69, 0.14) 70%,
+    transparent 100%
+  );
+}
+
+.skill-bloom__info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.skill-bloom__name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 1.35rem;
+  color: var(--color-moonlight);
+}
+
+.skill-bloom__icon {
+  display: inline-flex;
+  align-items: center;
+}
+
+.skill-bloom__icon--gold {
+  color: var(--color-fairy-gold);
+}
+
+.skill-bloom__icon--blush {
+  color: var(--color-petal-pink);
+}
+
+.skill-bloom__icon--lavender {
+  color: var(--color-dream-lavender);
+}
+
+.skill-bloom__icon--moonlight {
+  color: var(--color-moonlight);
+}
+
+.skill-bloom__summary {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border-botanical);
+}

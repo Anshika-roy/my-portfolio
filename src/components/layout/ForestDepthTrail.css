@@ -1,0 +1,93 @@
+.forest-depth-trail {
+  position: fixed;
+  right: 1.2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.forest-depth-trail__stem {
+  position: relative;
+  width: 2px;
+  height: 210px;
+  border-radius: 999px;
+  background: rgba(135, 159, 140, 0.22);
+}
+
+.forest-depth-trail__fill {
+  width: 100%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(235, 207, 131, 0.45), var(--color-fairy-gold));
+  transition: height 0.12s linear;
+}
+
+.forest-depth-trail__firefly {
+  position: absolute;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--color-fairy-gold);
+  box-shadow: 0 0 12px rgba(235, 207, 131, 0.85);
+}
+
+.forest-depth-trail__nodes {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.forest-depth-trail__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: rgba(234, 229, 216, 0.42);
+  padding: 0.12rem 0.2rem;
+  transition: color var(--transition-soft);
+}
+
+.forest-depth-trail__link:hover,
+.forest-depth-trail__link.is-active {
+  color: var(--color-fairy-gold);
+}
+
+.forest-depth-trail__tooltip {
+  opacity: 0;
+  transform: translateX(4px);
+  pointer-events: none;
+  padding: 0.16rem 0.5rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-botanical);
+  background: rgba(12, 27, 23, 0.9);
+  color: var(--color-moonlight);
+  white-space: nowrap;
+  transition:
+    opacity var(--transition-soft),
+    transform var(--transition-soft);
+}
+
+.forest-depth-trail__link:hover .forest-depth-trail__tooltip,
+.forest-depth-trail__link:focus-visible .forest-depth-trail__tooltip {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.forest-depth-trail.is-reduced .forest-depth-trail__fill {
+  transition: none;
+}
+
+/* Show cleanly only on wide desktop where side gutter has clear room */
+@media (max-width: 1439px) {
+  .forest-depth-trail {
+    display: none;
+  }
+}

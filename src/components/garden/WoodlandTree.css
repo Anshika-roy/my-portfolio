@@ -1,0 +1,219 @@
+.woodland-tree {
+  --leaf-sway-x: 0px;
+  --leaf-sway-y: 0px;
+  position: relative;
+  width: min(100%, 470px);
+  aspect-ratio: 460 / 500;
+  margin-inline: auto;
+  user-select: none;
+}
+
+.woodland-tree__aura {
+  position: absolute;
+  inset: 10% 8% 12%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(235, 207, 131, 0.1) 0%,
+    rgba(53, 91, 69, 0.16) 48%,
+    transparent 76%
+  );
+  filter: blur(26px);
+  pointer-events: none;
+}
+
+.woodland-tree__svg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.woodland-tree__leaves {
+  transform: translate3d(var(--leaf-sway-x), var(--leaf-sway-y), 0);
+  transition: transform 180ms ease-out;
+}
+
+.woodland-tree.is-reduced .woodland-tree__leaves {
+  transform: none;
+}
+
+.woodland-tree__vine {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  opacity: 0.48;
+  transition:
+    opacity var(--transition-soft),
+    stroke-width var(--transition-soft),
+    stroke var(--transition-soft);
+}
+
+.woodland-tree__trunk-vine {
+  opacity: 0.68;
+}
+
+.woodland-tree__branch-vine.is-lit {
+  opacity: 0.96;
+}
+
+/* Interactive Milestone Buds positioned on branch endpoints */
+.woodland-bud {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.woodland-bud__halo {
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  border: 1px solid rgba(135, 159, 140, 0.38);
+  background: radial-gradient(
+    circle,
+    rgba(235, 207, 131, 0.16) 0%,
+    rgba(16, 36, 31, 0.88) 72%
+  );
+  transition:
+    transform 320ms var(--ease-botanical),
+    border-color 320ms var(--ease-botanical),
+    box-shadow 320ms var(--ease-botanical);
+}
+
+.woodland-bud__core {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.woodland-bud__petal {
+  position: absolute;
+  width: 9px;
+  height: 14px;
+  border-radius: 50% 50% 45% 45%;
+  background: rgba(135, 159, 140, 0.55);
+  transition:
+    transform 360ms var(--ease-botanical),
+    background-color 360ms var(--ease-botanical);
+}
+
+.woodland-bud__petal--left {
+  transform: rotate(-18deg) translateX(-2px);
+}
+
+.woodland-bud__petal--right {
+  transform: rotate(18deg) translateX(2px);
+}
+
+.woodland-bud__jewel {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-fairy-gold);
+  box-shadow: 0 0 12px rgba(235, 207, 131, 0.6);
+  transition: transform 320ms var(--ease-botanical);
+}
+
+.woodland-bud--blush .woodland-bud__jewel {
+  background: var(--color-petal-pink);
+  box-shadow: 0 0 12px rgba(230, 160, 179, 0.6);
+}
+
+.woodland-bud--lavender .woodland-bud__jewel {
+  background: var(--color-dream-lavender);
+  box-shadow: 0 0 12px rgba(185, 163, 209, 0.6);
+}
+
+.woodland-bud--moonlight .woodland-bud__jewel {
+  background: var(--color-moonlight);
+  box-shadow: 0 0 12px rgba(234, 229, 216, 0.6);
+}
+
+/* Dormant buds have softer resting glow until hovered or focused */
+.woodland-bud.is-dormant:not(.is-active):not(:hover) .woodland-bud__jewel {
+  opacity: 0.72;
+  transform: scale(0.86);
+}
+
+.woodland-bud:hover .woodland-bud__halo,
+.woodland-bud:focus-visible .woodland-bud__halo,
+.woodland-bud.is-active .woodland-bud__halo {
+  transform: scale(1.18);
+  border-color: var(--color-fairy-gold);
+  box-shadow: 0 0 24px rgba(235, 207, 131, 0.42);
+}
+
+.woodland-bud:hover .woodland-bud__petal--left,
+.woodland-bud.is-active .woodland-bud__petal--left {
+  transform: rotate(-36deg) translateX(-4px) scale(1.06);
+  background: rgba(235, 207, 131, 0.42);
+}
+
+.woodland-bud:hover .woodland-bud__petal--right,
+.woodland-bud.is-active .woodland-bud__petal--right {
+  transform: rotate(36deg) translateX(4px) scale(1.06);
+  background: rgba(235, 207, 131, 0.42);
+}
+
+.woodland-bud.is-active .woodland-bud__jewel,
+.woodland-bud:hover .woodland-bud__jewel {
+  transform: scale(1.18);
+  opacity: 1;
+}
+
+/* Hover Preview Tooltip */
+.woodland-bud__tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translate(-50%, 6px);
+  padding: 0.42rem 0.72rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-glow);
+  background: rgba(12, 27, 23, 0.94);
+  box-shadow: 0 12px 26px rgba(5, 12, 10, 0.65);
+  white-space: nowrap;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 220ms var(--ease-botanical),
+    transform 220ms var(--ease-botanical);
+}
+
+.woodland-bud:hover .woodland-bud__tooltip,
+.woodland-bud:focus-visible .woodland-bud__tooltip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.woodland-bud__tooltip-cat {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-fairy-gold);
+}
+
+.woodland-bud__tooltip-title {
+  font-size: 0.76rem;
+  color: var(--color-moonlight);
+}
+
+@media (max-width: 640px) {
+  .woodland-bud__tooltip {
+    display: none;
+  }
+}
